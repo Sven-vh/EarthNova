@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EarthNova: type with aerial photos of Earth</title>
+<meta name="description" content="Type with EarthNova, a font made from real buildings and lakes photographed from above. Save your text as an image or share it with a link.">
+<meta name="theme-color" content="#a9d5e6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EarthNova: type with aerial photos of Earth">
+<meta property="og:description" content="Every letter is a real building or lake, photographed from above. Type your own and share it.">
+<meta property="og:url" content="https://sven-vh.github.io/EarthNova/">
+<meta property="og:image" content="https://sven-vh.github.io/EarthNova/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The word EarthNova spelled with buildings and lakes seen from above">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preload" href="fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=__BUILD__">
+<link rel="modulepreload" href="glyphs.js?v=__BUILD__">
+<script type="module" src="app.js?v=__BUILD__"></script>
+</head>
+<body>
+<header class="bar">
+  <h1>EarthNova</h1>
+  <p>Every letter is a real building or lake, seen from above.</p>
+  <nav>
+    <a href="#letters">All letters</a>
+    <a href="#about">About the font</a>
+  </nav>
+</header>
+
+<main>
+  <section class="stage" id="stage" aria-label="Your text in EarthNova">
+    <div class="sheet" id="sheet">
+      <canvas id="canvas" aria-hidden="true"></canvas>
+      <div class="overlay" id="overlay" aria-hidden="true"></div>
+      <textarea id="text" aria-label="Type your text, letters A to Z" maxlength="280" rows="1"
+        autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="enter"></textarea>
+    </div>
+    <p class="hint" aria-hidden="true"><span class="mouse">Click here and type</span><span class="touch">Tap here and type</span></p>
+    <p class="notice" id="notice" role="status"></p>
+  </section>
+
+  <section class="tools" aria-label="Settings">
+    <div class="tool swap">
+      <div class="tool-head">
+        <h2 id="swap-title">Swap a letter</h2>
+        <button type="button" class="quiet" id="shuffle">Shuffle all</button>
+      </div>
+      <div class="places" id="places" role="group" aria-labelledby="swap-title"></div>
+      <label class="check"><input type="checkbox" id="around"> Show what’s around each letter</label>
+    </div>
+
+    <div class="tool layout">
+      <h2>Layout</h2>
+      <div class="row">
+        <label for="size">Size</label>
+        <input type="range" id="size" min="30" max="420" step="1">
+        <label class="check"><input type="checkbox" id="auto" checked> Fit</label>
+      </div>
+      <div class="row">
+        <label for="spacing">Spacing</label>
+        <input type="range" id="spacing" min="-8" max="40" step="1">
+        <output id="spacing-out" for="spacing"></output>
+      </div>
+      <div class="row">
+        <label for="leading">Line height</label>
+        <input type="range" id="leading" min="70" max="160" step="1">
+        <output id="leading-out" for="leading"></output>
+      </div>
+      <div class="row pair">
+        <fieldset class="segments" id="align">
+          <legend>Align</legend>
+          <label><input type="radio" name="align" value="left"><span>Left</span></label>
+          <label><input type="radio" name="align" value="center"><span>Center</span></label>
+          <label><input type="radio" name="align" value="right"><span>Right</span></label>
+        </fieldset>
+        <label class="select">Shape
+          <select id="shape">
+            <option value="fit">Around text</option>
+            <option value="square">Square 1:1</option>
+            <option value="wide">Wide 16:9</option>
+            <option value="story">Story 9:16</option>
+          </select>
+        </label>
+      </div>
+      <fieldset class="swatches" id="swatches">
+        <legend>Background</legend>
+      </fieldset>
+    </div>
+
+    <div class="tool save">
+      <h2>Save and share</h2>
+      <div class="row pair">
+        <fieldset class="segments" id="format">
+          <legend>Format</legend>
+          <label><input type="radio" name="format" value="png" checked><span>PNG</span></label>
+          <label><input type="radio" name="format" value="jpg"><span>JPG</span></label>
+          <label><input type="radio" name="format" value="svg"><span>SVG</span></label>
+        </fieldset>
+        <label class="select">Longest side
+          <select id="pixels">
+            <option value="1080">1080 px</option>
+            <option value="1920" selected>1920 px</option>
+            <option value="4096">4096 px</option>
+          </select>
+        </label>
+      </div>
+      <button type="button" class="primary" id="download">Download image</button>
+      <div class="buttons">
+        <button type="button" id="copy-image">Copy image</button>
+        <button type="button" id="copy-link">Copy link</button>
+        <button type="button" id="share" hidden>Share…</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </div>
+  </section>
+
+  <section class="letters" id="letters">
+    <div class="section-head">
+      <h2>67 places that look like letters</h2>
+      <p><span class="mouse">Point at a letter to see where it sits. Click it to add it to your text.</span><span class="touch">Tap a letter to add it to your text.</span></p>
+      <label class="check"><input type="checkbox" id="reveal"> Show all surroundings</label>
+    </div>
+    <div class="alphabet" id="alphabet"></div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>About the font</h2>
+    <div class="about-body">
+      <div>
+        <p>EarthNova is made by <a href="https://www.youtube.com/watch?v=ZS0EjSedkF0">Mathnova</a>, who went looking for the alphabet in aerial photos of lakes and buildings around the world, then turned the finds into a font. The video shows how.</p>
+        <p>The font has the letters A to Z. Capitals and small letters look the same, and there are no numbers or punctuation. To use it in Word or other programs, download the font file from the video’s description.</p>
+        <p><a class="button" href="https://www.youtube.com/watch?v=ZS0EjSedkF0">Watch the video and get the font</a></p>
+        <p>This is a fan-made page, not run by Mathnova. The code is on <a href="https://github.com/Sven-vh/EarthNova">GitHub</a>.</p>
+      </div>
+      <div class="credits">
+        <h3>Photo and map credits</h3>
+        <p>Publishing an image you made here? Credit EarthNova by Mathnova and link to this list.</p>
+        <ul>
+          <li>Beeldmateriaal Nederland / PDOK, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+          <li>Contains modified Copernicus Sentinel data</li>
+          <li>Datenquelle: basemap.at, CC BY 4.0</li>
+          <li>Digitaal Vlaanderen orthofoto, Modellicentie Gratis Hergebruik</li>
+          <li>GUGiK Geoportal ortofotomapa</li>
+          <li>Geobasis NRW, dl-de/zero-2.0</li>
+          <li>IGN BD ORTHO, Licence Ouverte Etalab 2.0</li>
+          <li>Maa-amet ortofoto, CC BY 4.0</li>
+          <li>NAIP imagery, USDA (public domain)</li>
+          <li>PNOA cedido por © Instituto Geográfico Nacional, CC BY 4.0</li>
+          <li>© swisstopo, SWISSIMAGE</li>
+          <li>ČÚZK ortofoto, CC BY 4.0</li>
+          <li lang="ja">出典：国土地理院 (GSI Japan)</li>
+          <li>Letter outlines: Microsoft Building Footprints and OpenStreetMap contributors via Overture Maps (<a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<p class="notice toast" id="toast" role="status"></p>
+<noscript><p class="noscript">Typing with EarthNova needs JavaScript.</p></noscript>
+</body>
+</html>
