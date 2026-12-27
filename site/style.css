@@ -38,14 +38,14 @@ button, input, select { font: inherit; color: inherit; }
 /* Header */
 .bar {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 4px 20px;
   flex-wrap: wrap;
-  padding: 14px var(--gutter);
+  padding: 10px var(--gutter);
 }
 .bar h1 { font-size: 22px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; }
 .bar p { color: var(--soft); }
-.bar nav { margin-left: auto; display: flex; gap: 20px; }
+.bar nav { margin-left: auto; display: flex; align-items: center; gap: 20px; }
 
 /* Stage: the sheet you type on. The corner marks show the edge of the exported image. */
 .stage {
@@ -160,6 +160,7 @@ button, .button {
   color: var(--ink);
 }
 .button { display: inline-block; }
+.github { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px; }
 button:hover, .button:hover { background: var(--field); color: var(--ink); }
 button:active { transform: translateY(1px); }
 button[disabled] { opacity: .55; cursor: progress; }
@@ -256,7 +257,9 @@ select {
   .swap { grid-column: 1 / -1; }
 }
 @media (max-width: 680px) {
-  .bar nav { margin-left: 0; }
+  .bar nav { margin-left: 0; gap: 16px; }
+  .github { width: 40px; padding: 0; justify-content: center; }
+  .github span { display: none; }
   .bar p { flex-basis: 100%; order: 3; }
   .bar h1 { margin-right: auto; }
   .stage { height: min(52vh, 100vw); padding: 24px 22px; }
@@ -274,4 +277,7 @@ select {
   html { scroll-behavior: auto; }
   .place .photo { transition: none; }
   .overlay .caret { animation: none; }
+}
+@media (max-width: 359px) {
+  .bar nav a[href="#about"] { display: none; }
 }
