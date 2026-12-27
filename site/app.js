@@ -783,19 +783,32 @@ $('format').addEventListener('input', (e) => { $('pixels').disabled = e.target.v
 $('copy-image').addEventListener('click', (e) => busy(e.currentTarget, async () => {
   if (!navigator.clipboard?.write || !window.ClipboardItem) throw new Error('This browser can’t copy images. Download it instead.');
   // Safari only allows this when the item is made right away, with a promise inside.
-  await navigator.clipboard.write([new ClipboardItem({ 'image/png': toBitmap('image/png').then((r) => r.blob) })]);
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': toBitmap('image/png').then((r) => r.blob) })]);
+  } catch (error) {
+    throw error.name === 'NotAllowedError' ? new Error('This browser blocked copying. Download the image instead.') : error;
+  }
   status('Image copied. Paste it anywhere.');
 }));
 
 $('copy-link').addEventListener('click', (e) => busy(e.currentTarget, async () => {
   const url = shareUrl();
-  try {
-    await navigator.clipboard.writeText(url);
-    status('Link copied. It opens this exact picture.');
-  } catch {
-    window.prompt('Copy this link:', url);
-  }
+  history.replaceState(null, '', linkHash());
+  const copied = await Promise.resolve().then(() => navigator.clipboard.writeText(url)).then(() => true, () => copyOldWay(url));
+  status(copied ? 'Link copied. It opens this exact picture.' : 'This browser blocked copying. Copy the link from the address bar instead.');
 }));
+
+// For in-app browsers that block the clipboard API.
+function copyOldWay(value) {
+  const field = document.createElement('textarea');
+  field.value = value;
+  field.style.cssText = 'position:fixed;top:0;opacity:0';
+  document.body.append(field);
+  field.select();
+  const done = document.execCommand('copy');
+  field.remove();
+  return done;
+}
 
 if (navigator.share) $('share').hidden = false;
 $('share').addEventListener('click', (e) => busy(e.currentTarget, async () => {
