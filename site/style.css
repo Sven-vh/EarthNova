@@ -250,6 +250,7 @@ select {
 .credits h3 { font-size: 16px; color: var(--ink); margin-bottom: 4px; }
 .credits p { margin-bottom: 10px; }
 .credits ul { margin: 0; padding-left: 18px; }
+.foot { padding: 20px var(--gutter) 28px; border-top: 1px solid var(--line); }
 .noscript { padding: 24px var(--gutter); }
 
 @media (max-width: 1000px) {

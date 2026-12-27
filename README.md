@@ -35,6 +35,8 @@ Every push to `main` publishes `site/` to GitHub Pages.
 
 ## Credits
 
+Site made by [Sven van Huessen](https://www.svenvh.nl/).
+
 Letter outlines: Microsoft Building Footprints and OpenStreetMap contributors via Overture Maps (ODbL).
 
 Imagery: Beeldmateriaal Nederland / PDOK, CC BY 4.0; Contains modified Copernicus Sentinel data; Datenquelle: basemap.at, CC BY 4.0; Digitaal Vlaanderen orthofoto, Modellicentie Gratis Hergebruik; GUGiK Geoportal ortofotomapa; Geobasis NRW, dl-de/zero-2.0; IGN BD ORTHO, Licence Ouverte Etalab 2.0; Maa-amet ortofoto, CC BY 4.0; NAIP imagery, USDA (public domain); PNOA cedido por © Instituto Geográfico Nacional, CC BY 4.0; © swisstopo, SWISSIMAGE; ČÚZK ortofoto, CC BY 4.0; 出典：国土地理院 (GSI Japan).
